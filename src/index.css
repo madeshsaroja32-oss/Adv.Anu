@@ -1,0 +1,132 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02030a;
+}
+
+.love-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #02030a;
+}
+
+.particle-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.left-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(2,3,10,0.88) 0%,
+    rgba(2,3,10,0.65) 25%,
+    rgba(2,3,10,0.12) 60%,
+    transparent 100%
+  );
+}
+
+.name-area {
+  position: absolute;
+  z-index: 5;
+
+  left: 6%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  animation: revealName 2s ease both;
+
+  pointer-events: none;
+}
+
+.name-area span {
+  color: #eac8e8;
+  font-size: 12px;
+  letter-spacing: 7px;
+}
+
+.name-area h1 {
+  font-family: Georgia, serif;
+
+  color: #fff0f8;
+
+  font-size: clamp(38px, 5vw, 72px);
+
+  font-weight: 400;
+
+  margin-top: 25px;
+
+  text-shadow: 0 0 25px #f5a9db;
+
+  white-space: nowrap;
+}
+
+.underline {
+  width: 110px;
+  height: 2px;
+
+  background: #ffc5e6;
+
+  margin-top: 25px;
+
+  box-shadow: 0 0 15px #ff8acb;
+}
+
+.name-area p {
+  color: #ffc5e6;
+  font-size: 32px;
+  margin-top: 20px;
+}
+
+@keyframes revealName {
+  from {
+    opacity: 0;
+    transform: translate(-45px, -50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media(max-width: 650px) {
+  .name-area {
+    left: 5%;
+    top: 12%;
+    transform: none;
+  }
+
+  .name-area h1 {
+    font-size: 37px;
+  }
+
+  .left-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(2,3,10,.8),
+      transparent 65%
+    );
+  }
+}
