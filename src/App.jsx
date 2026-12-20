@@ -58,22 +58,28 @@ export default function App() {
         willReadFrequently: true
       });
 
-      // Full-screen image positioning
-      const scale = Math.max(
-        W / img.width,
-        H / img.height
-      );
+      // Image size adjustment
+const imageScale = 0.65; // Change image size here
 
-      const iw = img.width * scale;
-      const ih = img.height * scale;
+const scale = Math.max(
+  W / img.width,
+  H / img.height
+) * imageScale;
 
-      tc.drawImage(
-        img,
-        (W - iw) / 2,
-        (H - ih) / 2,
-        iw,
-        ih
-      );
+const iw = img.width * scale;
+const ih = img.height * scale;
+
+// Image position adjustment
+const imageX = (W - iw) / 2;
+const imageY = (H - ih) / 2;
+
+tc.drawImage(
+  img,
+  imageX,
+  imageY,
+  iw,
+  ih
+);
 
       const pixels = tc.getImageData(
         0, 0, W, H
@@ -81,7 +87,7 @@ export default function App() {
 
       particles = [];
 
-      const gap = W < 600 ? 4 : 5;
+      const gap = W < 600 ? 3 : 4;
 
       for (let y = 0; y < H; y += gap) {
         for (let x = 0; x < W; x += gap) {
@@ -112,7 +118,7 @@ export default function App() {
             ty: y,
 
             color: `rgb(${r},${g},${b})`,
-            size: gap * 0.65,
+            size: gap * 0.50,
 
             delay:
               (distance / Math.hypot(W, H)) * 1.5,
